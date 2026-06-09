@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#004aad" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>FUGashua Campus Navigation - Login</title>
+  <link rel="icon" href="assets/icons/icon-192.svg" sizes="192x192" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page page--centered">
+    <section class="card login-card">
+      <h1>Federal University Gashua</h1>
+      <p class="subtitle">Offline Smart Campus Navigation</p>
+
+      <form id="loginForm" class="login-form">
+        <label for="jambNumber">JAMB Number</label>
+        <input id="jambNumber" type="text" inputmode="numeric" placeholder="Enter your JAMB number" required />
+
+        <label for="schoolId">School ID Number</label>
+        <input id="schoolId" type="text" placeholder="Enter your School ID" required />
+
+        <button type="submit" class="button button--primary">Login</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+
+      <footer class="login-footer">
+        <p>Welcome to the Federal University Gashua campus routing system.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

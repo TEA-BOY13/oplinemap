@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#004aad" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>FUGashua Campus Navigation Dashboard</title>
+  <link rel="icon" href="assets/icons/icon-192.svg" sizes="192x192" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>FUGashua Navigation</h1>
+      <p>Smart campus route planner with offline support.</p>
+    </div>
+    <div class="status-bar">
+      <span id="onlineStatus" class="status status--online">Online</span>
+      <button id="openMapButton" class="button button--secondary">Open Full Map</button>
+      <a href="index.html" class="button button--secondary">Logout</a>
+    </div>
+  </header>
+
+  <section class="controls-panel">
+    <div class="control-group">
+      <label for="searchInput">Search campus building</label>
+      <input id="searchInput" type="search" placeholder="Search by name or code" />
+    </div>
+
+    <div class="dropdown-row">
+      <div class="control-group">
+        <label for="startSelect">Start location</label>
+        <select id="startSelect"></select>
+      </div>
+      <div class="control-group">
+        <label for="endSelect">Destination</label>
+        <select id="endSelect"></select>
+      </div>
+    </div>
+
+    <button id="routeButton" class="button button--primary">Get Route</button>
+    <p id="routeMessage" class="message"></p>
+  </section>
+
+  <main class="map-layout">
+    <div id="map" class="map"></div>
+    <aside class="route-summary card">
+      <h2>Route Summary</h2>
+      <div id="routeInfo">Select start and destination to see turn-by-turn guidance.</div>
+    </aside>
+  </main>
+  <section class="iframe-panel card">
+    <h2>Campus Map</h2>
+    <div class="iframe-wrapper">
+      <iframe id="fullMapIframe" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2922.000658589312!2d11.012201967542111!3d12.876309833799864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1107be5d3f1793ed%3A0xd736d39c92869501!2sFederal%20University%20Gashua!5e0!3m2!1sen!2sng!4v1780966079397!5m2!1sen!2sng" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <script src="locations.js"></script>
+  <script src="graph.js"></script>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+  <!-- Replace YOUR_GOOGLE_MAPS_API_KEY with a real API key -->
+ <script 
+  src="https://maps.googleapis.com/maps/api/js?key=YOUR_REAL_KEY&callback=initMap&loading=async"
+  async
+  defer>
+</script>
+</body>
+</html>
